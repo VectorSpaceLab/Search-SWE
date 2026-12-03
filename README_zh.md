@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-SWE——评测编码智能体构建搜索引擎的能力">
+  <img src="assets/hero.png" alt="Search-SWE——评测编码智能体构建和优化搜索引擎的能力">
 </p>
 
 <h1 align="center">
   Search-SWE
   <br>
-  <sub>🔍 评测编码智能体构建搜索引擎的能力。 🤖</sub>
+  <sub>🔍 评测编码智能体构建和优化搜索引擎的能力。 🤖</sub>
 </h1>
 
 <p align="center">

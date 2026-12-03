@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Search-SWE — Benchmarking coding agents on building search engines">
+  <img src="assets/hero.png" alt="Search-SWE — Benchmark coding agents on building and optimizing search engines">
 </p>
 
 <h1 align="center">
   Search-SWE
   <br>
-  <sub>🔍 Benchmarking coding agents on building search engines. 🤖</sub>
+  <sub>🔍 Benchmark coding agents on building and optimizing search engines. 🤖</sub>
 </h1>
 
 <p align="center">
