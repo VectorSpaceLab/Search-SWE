@@ -167,7 +167,13 @@ class RelocatedSkill(unittest.TestCase):
         self.assertIn("Alice Example", readme)
         self.assertIn("16384 MiB", readme)
         self.assertEqual(re.findall(r"^## (.+)$", readme, re.M),
-                         ["Task Metadata", "Change Log", "Difficulty Explanation", "Verification Explanation", "References"])
+                         ["Task Metadata", "Overview", "Change Log", "Difficulty Explanation",
+                          "Verification Explanation", "Running the Task", "References"])
+        before_running, running = readme.split("\n## Running the Task\n", 1)
+        running, references = running.split("\n## References\n", 1)
+        self.assertNotIn("scripts/evaluation/run_task.sh", before_running)
+        self.assertIn(f"scripts/evaluation/run_task.sh --task {task.name}", running)
+        self.assertIn("- **Task source**", references)
 
     def test_shared_summary_is_read_from_target_checkout(self):
         summary = self.repo / "docker/gpu/environment.md"
@@ -203,7 +209,7 @@ class RelocatedSkill(unittest.TestCase):
         self.assertFalse(mounts[0]["bind"]["create_host_path"])
         dockerfile = (task / "environment/Dockerfile").read_text()
         self.assertIsNone(re.search(r"^(?:COPY|ADD)\b", dockerfile, re.M))
-        self.assertIn("initially\nempty `instruction.md`", (task / "README.md").read_text())
+        self.assertIn("initially empty `instruction.md`", (task / "README.md").read_text())
         self.assertIn("visibility audit", (task / "VALIDATION.md").read_text())
         resources = (task / "environment/docs/available_resources.md").read_text()
         self.assertEqual(re.findall(r"^## (.+)$", resources, re.M),
