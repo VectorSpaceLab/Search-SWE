@@ -72,7 +72,7 @@ These are frozen task-design parameters. The repository currently lacks a comple
 
 The verifier discovers the allocated GPU UUID and samples GPU memory at nominal 10-ms intervals. It runs the immutable control after candidate processes exit, with a 300-second preparation limit and five seconds per control request; control failure is an infrastructure error. These scheduling details do not change the candidate's published 1,800-second preparation and ten-second request limits.
 
-The 64 GiB storage allowance is audited rather than enforced by a Docker filesystem quota. Storage inspection runs during work and after commands; device/inode identity avoids counting hard links or repeated references twice. Inspection failures fail closed. Supervisor capabilities and host requirements are described in the validation section above; submitted commands remain unprivileged.
+The 64 GiB storage allowance is audited rather than enforced by a Docker filesystem quota. Storage inspection runs during work and after commands; device/inode identity avoids counting hard links or repeated references twice. Inspection failures fail closed. [Validate the package](#validate-the-package) lists the supervisor capabilities and host requirements. Submitted commands remain unprivileged.
 
 ### Repeated measurements
 

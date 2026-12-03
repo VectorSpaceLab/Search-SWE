@@ -11,7 +11,8 @@
 | Compute | 16 CPUs; 32 GiB RAM; 100 GiB storage; 1 GPU |
 | Agent / verifier time limits | 21600 s / 480 s |
 | Dataset | OpenJev mixture and held-out suite |
-| Public queries | 0 |
+| Training examples | 80,000 |
+| Public validation queries | 0 |
 | Hidden queries | 4200 |
 
 ## Overview

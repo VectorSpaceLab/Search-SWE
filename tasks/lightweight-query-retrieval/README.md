@@ -11,7 +11,8 @@
 | Compute | 16 CPUs; 32 GiB RAM; 100 GiB storage; 1 GPU |
 | Agent / verifier time limits | 21600 s / 4500 s |
 | Dataset | BEIR SciFact, NFCorpus and FiQA; author-released LightRetriever examples |
-| Public queries | 0 |
+| Training examples | 80,000 |
+| Public validation queries | 0 |
 | Hidden queries | 1271 |
 
 ## Overview

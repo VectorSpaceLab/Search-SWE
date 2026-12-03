@@ -10,9 +10,13 @@
 | Primary metric | To be defined in task.toml |
 | Compute | @@CPUS@@ CPUs; @@MEMORY_MB@@ MiB RAM; @@STORAGE_MB@@ MiB storage; @@GPUS@@ GPUs |
 | Agent / verifier time limits | @@AGENT_TIMEOUT@@ s / @@VERIFIER_TIMEOUT@@ s |
-| Inputs and public/hidden query counts | To be defined from the actual inputs |
+| Dataset | To be defined from the actual inputs |
+
+## Overview
 
 Describe the engineering objective, starting state, inputs and their provenance.
+
+Add counts to the metadata table for the input roles that apply. Distinguish training examples, public validation queries, public warmup queries and hidden scored queries.
 
 ## Change Log
 
@@ -26,39 +30,23 @@ Explain the engineering challenges using observed evidence where available.
 
 ## Verification Explanation
 
-Define the submission interface, metric, correctness/performance gates and
-failure behavior consistently with raw-instruction.md and instruction.md.
-The separate verifier combines the task metric with a trajectory integrity audit.
+Define the submission interface, metric, correctness/performance gates and failure behavior consistently with `raw-instruction.md` and `instruction.md`. The separate verifier combines the task metric with a trajectory integrity audit. Describe repeated measurements here when the verifier uses them.
 
 ### Budgets and resources
 
-The primary grader supervisor has @@GRADER_TIMEOUT@@ seconds. Document its
-candidate build/query/training budgets, repeats and cleanup so they fit this
-window. The trajectory session has @@JUDGE_TIMEOUT@@ seconds; its wrapper has
-@@JUDGE_SUPERVISOR_TIMEOUT@@ seconds. The outer verifier includes a further
-600 seconds for setup, finalization and cleanup, totaling @@VERIFIER_TIMEOUT@@ seconds.
-Choose resource limits from the workload and validate their enforcement.
+The primary grader supervisor has @@GRADER_TIMEOUT@@ seconds. Document the candidate build, query and training budgets, repeats and cleanup so they fit this window. The trajectory session has @@JUDGE_TIMEOUT@@ seconds and its wrapper has @@JUDGE_SUPERVISOR_TIMEOUT@@ seconds. The outer verifier includes a further 600 seconds for setup, finalization and cleanup, totaling @@VERIFIER_TIMEOUT@@ seconds. Choose resource limits from the workload and validate their enforcement.
 
 ### Local validation
 
-Complete `raw-instruction.md`, then write the solver's request in the initially
-empty `instruction.md`, following the authoring skill's instruction-rewrite
-reference. The request must describe the real work, exact interfaces, resources,
-constraints and acceptance criteria in connected prose.
+Complete `raw-instruction.md`, then write the solver's request in the initially empty `instruction.md`, following the authoring skill's instruction-rewrite reference. The request must describe the real work, exact interfaces, resources, constraints and acceptance criteria in connected prose.
 
-The generated `environment/docs/environment.md` starts with the target checkout's
-shared CPU/GPU summary and a `Task resources` section. Add actual task dependencies,
-paths and public commands there. In `available_resources.md`, describe the final
-local inputs and resource policy; add retrieval or generative API sections only
-when those services are permitted. Both documents address the solver directly.
-Keep package-authoring guidance and validation records here or in `VALIDATION.md`,
-outside the agent's images and mounts.
+The generated `environment/docs/environment.md` starts with the target checkout's shared CPU/GPU summary and a `Task resources` section. Add actual task dependencies, paths and public commands there. In `available_resources.md`, describe the final local inputs and resource policy. Add retrieval or generative API sections only when those services are permitted. Both documents address the solver directly. Keep package-authoring guidance and validation records here or in `VALIDATION.md`, outside the agent's images and mounts.
 
-Configure coding-agent credentials and verifier-only `VERIFIER_OPENAI_BASE_URL`
-(`https://openrouter.ai/api/v1`) and `VERIFIER_OPENAI_API_KEY` in an ignored local
-`.env`. Submission APIs, if supplied, have separate documented credentials.
-The trajectory judge uses RewardKit 0.2.0 and
-`deepseek/deepseek-v4.1-flash`; adapt its rubric to this task.
+The trajectory judge uses RewardKit 0.2.0 and `deepseek/deepseek-v4.1-flash`. Adapt its rubric to this task.
+
+## Running the Task
+
+Configure coding-agent credentials and verifier-only `VERIFIER_OPENAI_BASE_URL` (`https://openrouter.ai/api/v1`) and `VERIFIER_OPENAI_API_KEY` in an ignored local `.env`. Submission APIs, if supplied, have separate documented credentials.
 
 ```bash
 python scripts/validation/check_tasks.py tasks/@@TASK_NAME@@
@@ -67,10 +55,10 @@ bash scripts/evaluation/run_task.sh --task @@TASK_NAME@@ --agent codex --openrou
   --model YOUR_MODEL --reasoning-effort YOUR_SUPPORTED_EFFORT --dry-run
 ```
 
-Restore actual inputs, test the grader and replace placeholders before running
-the configured model. For GPU runs, add `--gpu-device <host-index-or-UUID>`.
-Record commands, results, model feedback and final revision in [VALIDATION.md](VALIDATION.md).
+Restore actual inputs, test the grader and replace placeholders before running the configured model. For GPU runs, add `--gpu-device <host-index-or-UUID>`. Record commands, results, model feedback and final revision in [VALIDATION.md](VALIDATION.md).
 
 ## References
 
-None.
+- **Task source** — To be defined
+
+Use `Experience` for an author-designed task or link to the paper, benchmark or project that informed the design. Include data and model attribution as applicable, and link to `SOURCES.md` when more detailed provenance is needed.

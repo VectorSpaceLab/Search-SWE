@@ -11,7 +11,8 @@
 | Compute | 8 CPUs; 32 GiB RAM; 100 GiB storage; 1 GPU |
 | Agent / verifier time limits | 21600 s / 10800 s |
 | Dataset | code-retrieval |
-| Public queries | 0 |
+| Training examples | 5,000 |
+| Public validation queries | 0 |
 | Hidden queries | 200 |
 
 ## Overview

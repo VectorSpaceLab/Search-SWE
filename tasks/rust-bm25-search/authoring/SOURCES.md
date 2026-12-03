@@ -3,7 +3,7 @@
 The fixed runtime inputs are listed with exact sizes, SHA-256 digests and
 immutable HF commits in `../assets.json`. The corpus is the existing
 `Tevatron/msmarco-passage-corpus` mirror, revision
-`21a2e1a8c6e7b1747c92f82cd2259a97077dc48d`. The 54 DL20 query texts come from
+`21a2e1a8c6e7b1747c92f82cd2259a97077dc48d`. The 54 DL20 warmup queries come from
 `Tevatron/msmarco-passage`, revision
 `330a160b40a739d4c07d52c7ce562e2c549214c0`. No new public upload was made.
 

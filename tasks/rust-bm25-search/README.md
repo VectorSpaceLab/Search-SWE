@@ -11,7 +11,8 @@
 | Compute | 4 CPUs; 16 GiB RAM; 64 GiB storage; 0 GPUs |
 | Agent / verifier time limits | 10800 s / 93600 s |
 | Dataset | MS MARCO Passage v1 |
-| Hidden queries | 54 |
+| Public warmup queries | 54 |
+| Hidden scored queries | 6,980 |
 
 ## Overview
 

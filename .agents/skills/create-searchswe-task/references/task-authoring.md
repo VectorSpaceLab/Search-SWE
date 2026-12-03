@@ -120,13 +120,18 @@ above; do not copy its task-specific values.
 When measuring improvement against a supplied starting system/model, document
 that baseline and the comparison criterion.
 
-Use the task title as the README's level-one heading, followed by these
-level-two headings in order: `Task Metadata`, `Change Log`,
-`Difficulty Explanation`, `Verification Explanation`, and `References`.
-Metadata covers identity, authors, inputs, metric and resource budgets.
-Explain engineering difficulty with any measured evidence, and document scoring,
-limits, setup and validation under verification; use level-three headings as needed.
-List the papers, datasets or methods actually referenced by the task, or `None`.
+Use the task title as the README's level-one heading. Follow it with level-two
+headings `Task Metadata`, `Overview`, `Change Log`, `Difficulty Explanation`,
+`Verification Explanation`, `Running the Task`, and `References`, in that order.
+Metadata covers identity, authors, inputs, metric and resource budgets. Give
+separate counts for training, public validation, warmup and hidden scored inputs
+where applicable. Explain engineering difficulty with measured evidence. Put
+scoring, limits, validation and repeated measurements under
+`Verification Explanation`, and setup and launch commands under
+`Running the Task`. Use level-three headings as needed. In `References`, use
+`Task source` for the linked paper, benchmark or project that informed the design,
+or `Experience` for an author-designed task. Include data and model attribution
+where applicable and link to detailed provenance when needed.
 New tasks start at `1.0.0` with a dated `Added initial task` changelog entry.
 Keep the README and `task.version` aligned as the task evolves; retain original
 versions and fingerprints in historical validation reports. New packages keep
